@@ -1193,8 +1193,9 @@ input { font-family: inherit; }
     <input type="file" id="csv-file-input" accept=".csv">
   </div>
   <div class="upload-error" id="upload-error"></div>
-  <div style="margin-top: 24px;">
+  <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
     <button class="btn btn-ghost btn-sm" onclick="loadSampleGame()">Load Sample Game</button>
+    <button class="btn btn-ghost btn-sm" onclick="openSaveManager()">💾 Load Saved Game</button>
   </div>
 </div>
 
@@ -1252,6 +1253,33 @@ input { font-family: inherit; }
         <input type="number" id="setting-q-timer" min="0" max="300" value="30">
       </div>
       <div class="form-group">
+        <div class="toggle-row">
+          <span>Timer on Round 1 Questions</span>
+          <label class="toggle">
+            <input type="checkbox" id="setting-timer-r1" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="toggle-row">
+          <span>Timer on Round 2 (Double Jeopardy)</span>
+          <label class="toggle">
+            <input type="checkbox" id="setting-timer-r2" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="toggle-row">
+          <span>Timer on Daily Doubles</span>
+          <label class="toggle">
+            <input type="checkbox" id="setting-timer-dd">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
         <label>Final Jeopardy Think Time (seconds)</label>
         <input type="number" id="setting-fj-time" min="10" max="120" value="30">
       </div>
@@ -1283,6 +1311,7 @@ input { font-family: inherit; }
     <h1 id="board-title">JEBRODY!</h1>
     <div class="board-header-actions">
       <button class="mute-btn" id="mute-toggle" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+      <button class="mute-btn" onclick="openSaveManager()" title="Saved Games">💾</button>
       <button class="btn btn-primary btn-sm" id="next-round-btn" onclick="goToNextRound()" style="display:none;">Double Jeopardy →</button>
       <button class="btn btn-gold btn-sm" id="final-jeopardy-btn" onclick="startFinalJeopardy()" style="display:none;">Final Jeopardy</button>
     </div>
@@ -1491,6 +1520,9 @@ let gameState = {
     finalJeopardyEnabled: true,
     finalJeopardyTime: 30,
     questionTimer: 30,
+    timerRound1: true,
+    timerRound2: true,
+    timerDailyDouble: false,
   },
   players: [],
   rounds: [],       // [ { categories: [...] }, { categories: [...] } ]
@@ -1737,7 +1769,7 @@ function renderMarkdown(text) {
       const safeAlt = alt.replace(/["<>]/g, '');
       // Unescape &amp; back to & for URLs that went through escapeHTML
       const cleanUrl = url.replace(/&amp;/g, '&');
-      return `<img src="${cleanUrl}" alt="${safeAlt}" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend','<div style=\\'color:#ff6b6b;font-size:14px;\\'>[Image failed to load]</div>')">`;
+      return `<img src="${cleanUrl}" alt="${safeAlt}" referrerpolicy="no-referrer" style="max-width:80%;max-height:40vh;border-radius:10px;margin:12px auto;display:block;">`;
     }
     return `[image: ${alt}]`;
   });
@@ -1830,6 +1862,9 @@ function goToPlayerSetup() {
   gameState.settings.soundEnabled = document.getElementById('setting-sound').checked;
   gameState.settings.finalJeopardyEnabled = document.getElementById('setting-final').checked;
   gameState.settings.questionTimer = parseInt(document.getElementById('setting-q-timer').value, 10) || 0;
+  gameState.settings.timerRound1 = document.getElementById('setting-timer-r1').checked;
+  gameState.settings.timerRound2 = document.getElementById('setting-timer-r2').checked;
+  gameState.settings.timerDailyDouble = document.getElementById('setting-timer-dd').checked;
   gameState.settings.finalJeopardyTime = parseInt(document.getElementById('setting-fj-time').value, 10) || 30;
 
   // Populate player list
@@ -2076,7 +2111,21 @@ function startQuestionTimer() {
   clearInterval(qTimerInterval);
   const timerEl = document.getElementById('q-timer');
   const duration = gameState.settings.questionTimer;
-  if (!duration || duration <= 0) {
+  
+  // Check if timer should run for this question type
+  const isDailyDouble = currentQuestion && currentQuestion.isDailyDouble;
+  const currentRoundNum = gameState.currentRound || 0;
+  
+  let timerEnabled = false;
+  if (isDailyDouble) {
+    timerEnabled = gameState.settings.timerDailyDouble;
+  } else if (currentRoundNum === 0) {
+    timerEnabled = gameState.settings.timerRound1;
+  } else {
+    timerEnabled = gameState.settings.timerRound2;
+  }
+  
+  if (!duration || duration <= 0 || !timerEnabled) {
     timerEl.textContent = '';
     timerEl.style.display = 'none';
     return;
@@ -2943,6 +2992,24 @@ function closeSaveManager() {
   document.getElementById('save-manager-overlay').classList.remove('active');
 }
 
+// Click outside to close save manager
+document.addEventListener('click', (e) => {
+  const overlay = document.getElementById('save-manager-overlay');
+  if (overlay.classList.contains('active') && e.target === overlay) {
+    closeSaveManager();
+  }
+});
+
+// Escape key to close save manager
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const overlay = document.getElementById('save-manager-overlay');
+    if (overlay.classList.contains('active')) {
+      closeSaveManager();
+    }
+  }
+});
+
 function renderSaveList() {
   const list = document.getElementById('save-list');
   const saves = getSaves();
@@ -3394,7 +3461,7 @@ Pop Culture,"## Name That Show\nA chemistry teacher turns to a life of crime",Br
 Geography,"What is the largest continent by area?",Asia,200,#27AE60,1
 Geography,"What river is the longest in the world?","The **Nile** River",400,#27AE60,1
 Geography,"What country has the most natural lakes?",Canada,600,#27AE60,1
-Geography,"Name this famous landmark:\n![landmark](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/440px-Tour_Eiffel_Wikimedia_Commons.jpg)","The **Eiffel Tower** in Paris, France",800,#27AE60,1
+Geography,"Name this famous landmark:\n![Eiffel Tower](https://picsum.photos/id/429/400/300)","The **Eiffel Tower** in Paris, France",800,#27AE60,1
 Geography,"What is the smallest country in the world by area?",Vatican City,1000,#27AE60,1
 Tech & Internet,"What does **HTML** stand for?",HyperText Markup Language,400,#1ABC9C,2
 Tech & Internet,"Who co-founded Apple with Steve Jobs?",Steve Wozniak,800,#1ABC9C,2
