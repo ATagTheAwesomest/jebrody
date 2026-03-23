@@ -1,0 +1,48 @@
+Category,Question,Answer,Points,Color,Round
+Science,"What is the **powerhouse** of the cell?",Mitochondria,200,#4A90E2,1
+Science,"What gas do plants absorb from the atmosphere?","**Carbon Dioxide** (CO₂)",400,#4A90E2,1
+Science,"# The Big Question
+What is the speed of light in a vacuum?","Approximately **299,792,458** meters per second",600,#4A90E2,1
+Science,"What planet is known as the *Red Planet*?",Mars,800,#4A90E2,1
+Science,"What is the chemical symbol for gold?","**Au** (from Latin *aurum*)",1000,#4A90E2,1
+History,"In what year did the Titanic sink?",1912,200,#D0021B,1
+History,"Who was the first President of the United States?",George Washington,400,#D0021B,1
+History,"What ancient wonder was located in Alexandria?","The **Lighthouse** (Pharos) of Alexandria",600,#D0021B,1
+History,"The fall of the Berlin Wall occurred in what year?",1989,800,#D0021B,1
+History,"Who painted the ceiling of the Sistine Chapel?",Michelangelo,1000,#D0021B,1
+Pop Culture,"What movie features the famous line: *I am your father*?","**Star Wars: The Empire Strikes Back**",200,#9B59B6,1
+Pop Culture,"The character [color:purple]Thanos[/color] collects what items?","The **Infinity Stones**",400,#9B59B6,1
+Pop Culture,"What band released the album *Abbey Road*?",The Beatles,600,#9B59B6,1
+Pop Culture,"What is the highest-grossing film of all time (unadjusted)?",Avatar,800,#9B59B6,1
+Pop Culture,"## Name That Show
+A chemistry teacher turns to a life of crime",Breaking Bad,1000,#9B59B6,1
+Geography,"What is the largest continent by area?",Asia,200,#27AE60,1
+Geography,"What river is the longest in the world?","The **Nile** River",400,#27AE60,1
+Geography,"What country has the most natural lakes?",Canada,600,#27AE60,1
+Geography,"Name this famous landmark:
+![landmark](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/440px-Tour_Eiffel_Wikimedia_Commons.jpg)","The **Eiffel Tower** in Paris, France",800,#27AE60,1
+Geography,"What is the smallest country in the world by area?",Vatican City,1000,#27AE60,1
+Tech & Internet,"What does **HTML** stand for?",HyperText Markup Language,400,#1ABC9C,2
+Tech & Internet,"Who co-founded Apple with Steve Jobs?",Steve Wozniak,800,#1ABC9C,2
+Tech & Internet,"What year was the *iPhone* first released?",2007,1200,#1ABC9C,2
+Tech & Internet,"What programming language is known as the *language of the web*?",JavaScript,1600,#1ABC9C,2
+Tech & Internet,"What does the acronym **API** stand for?",Application Programming Interface,2000,#1ABC9C,2
+Music,"What instrument has 88 keys?",Piano,400,#E74C3C,2
+Music,"Who is known as the *King of Pop*?",Michael Jackson,800,#E74C3C,2
+Music,"What band performed at the first **Woodstock** festival's headline slot?",Jimi Hendrix,1200,#E74C3C,2
+Music,"Freddie Mercury was the lead singer of what band?",Queen,1600,#E74C3C,2
+Music,"What classical composer continued writing music after going deaf?",Ludwig van Beethoven,2000,#E74C3C,2
+Movies,"What film won the first Academy Award for Best Picture?",Wings,400,#8E44AD,2
+Movies,"In *The Matrix*, what color pill does Neo take?",Red,800,#8E44AD,2
+Movies,"Who directed **Jurassic Park**?",Steven Spielberg,1200,#8E44AD,2
+Movies,"# Double Down
+What 1994 film's plot revolves around a box of chocolates?",Forrest Gump,1600,#8E44AD,2
+Movies,"What actor has played both *The Joker* and a Roman emperor on screen?",Joaquin Phoenix,2000,#8E44AD,2
+Food & Drink,"What fruit is known as the *king of fruits* in Southeast Asia?",Durian,400,#E67E22,2
+Food & Drink,"Saffron comes from which flower?","The **Crocus** flower",800,#E67E22,2
+Food & Drink,"What Italian city is considered the birthplace of pizza?",Naples,1200,#E67E22,2
+Food & Drink,"## True or False
+White chocolate contains no actual cocoa solids","**True** — it's made from cocoa butter",1600,#E67E22,2
+Food & Drink,"What is the most expensive spice in the world by weight?","**Saffron**",2000,#E67E22,2
+FINAL,"This element, number 79 on the periodic table, has been treasured by civilizations for thousands of years and never tarnishes.","What is **Gold** (Au)?",0,#FFD700
+TIEBREAKER,"Within 10 years, when was the first email sent?","**1971** (by Ray Tomlinson)",0,#FF416C
